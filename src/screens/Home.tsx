@@ -32,55 +32,54 @@ export const Home = () => {
       <div className="absolute bottom-[5%] left-[15%] w-full h-[150px] bg-white opacity-20 rounded-full blur-3xl pointer-events-none" />
 
       {/* Header */}
-      <header className="flex justify-between items-center p-4 pt-6 z-10 w-full relative">
-        <div className="flex items-center gap-2 bg-white/90 p-2 pr-4 rounded-full shadow-lg border-[3px] border-[#FF70A6]">
-          <div className="w-12 h-12 bg-[#FFD670] rounded-full border-[3px] border-white overflow-hidden shadow-inner flex items-center justify-center">
-            <span className="text-2xl mt-1">
-              {avatarId === 1 ? '🦁' : '🦊'}
+      <header className="flex justify-between items-center p-6 md:p-8 z-10 w-full relative">
+        <div className="flex items-center gap-4 bg-white/95 p-3 md:p-4 pr-8 md:pr-10 rounded-[2.5rem] shadow-xl border-[4px] border-[#FF70A6]">
+          <div className="w-16 h-16 md:w-20 md:h-20 bg-[#FFD670] rounded-full border-[4px] border-white overflow-hidden shadow-inner flex items-center justify-center">
+            <span className="text-4xl md:text-5xl mt-1">
+              {avatarId === 1 ? '🦁' : avatarId === 2 ? '🦊' : '🎓'}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[9px] font-bold uppercase tracking-wider text-[#FF70A6] leading-none">{grade} Explorer</span>
-            <span className="text-lg font-black text-[#4A4E69] leading-none mt-1" style={{ whiteSpace: 'nowrap' }}>नमस्ते, {childName}!</span>
+            <span className="text-[10px] md:text-sm font-black uppercase tracking-widest text-[#FF70A6] leading-none mb-1">{grade} Explorer</span>
+            <span className="text-xl md:text-3xl font-black text-[#4A4E69] leading-none" style={{ whiteSpace: 'nowrap' }}>नमस्ते, {childName}!</span>
           </div>
         </div>
 
-        <div className="flex gap-2">
-           <div className="flex items-center bg-[#FF9770] px-3 py-2 rounded-full border-[3px] border-white shadow-lg text-white font-black text-xs text-center justify-center transition-transform hover:scale-105 active:scale-95">
-            <span className="mr-1">⭐</span> {stars}
+        <div className="flex gap-3 md:gap-5">
+           <div className="flex items-center bg-[#FF9770] px-5 py-2 md:px-8 md:py-4 rounded-[1.5rem] md:rounded-[2rem] border-[4px] border-white shadow-xl text-white font-black text-lg md:text-2xl justify-center transition-transform hover:scale-105 active:scale-95">
+            <span className="mr-2">⭐</span> {stars}
           </div>
-          <div className="flex items-center bg-[#70D6FF] px-3 py-2 rounded-full border-[3px] border-white shadow-lg text-white font-black text-xs text-center justify-center transition-transform hover:scale-105 active:scale-95">
-            <span className="mr-1">🪙</span> {coins}
+          <div className="flex items-center bg-[#70D6FF] px-5 py-2 md:px-8 md:py-4 rounded-[1.5rem] md:rounded-[2rem] border-[4px] border-white shadow-xl text-white font-black text-lg md:text-2xl justify-center transition-transform hover:scale-105 active:scale-95">
+            <span className="mr-2">🪙</span> {coins}
           </div>
         </div>
       </header>
 
-      <main className="flex-1 px-4 flex flex-col items-center justify-start gap-4 z-10 mt-2 overflow-y-auto pb-[90px] no-scrollbar">
+      <main className="flex-1 px-6 md:px-12 flex flex-col items-center justify-start gap-8 md:gap-12 z-10 mt-2 md:mt-4 overflow-y-auto pb-[140px] md:pb-[160px] no-scrollbar">
         {/* Welcome Area */}
-        <div className="flex flex-col sm:flex-row items-center gap-4 bg-white/40 backdrop-blur-md p-4 w-full rounded-[30px] border-4 border-white/60 shadow-xl">
-          <div className="relative mx-auto sm:mx-0">
-            <div className="w-24 h-24 sm:w-32 sm:h-32 bg-[#FFD670] rounded-full flex items-center justify-center text-5xl sm:text-[70px] shadow-2xl animate-bounce">
+        <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10 bg-white/40 backdrop-blur-xl p-6 md:p-10 w-full rounded-[3rem] md:rounded-[4rem] border-4 md:border-6 border-white/60 shadow-xl max-w-5xl">
+          <div className="relative">
+            <div className="w-28 h-28 md:w-44 md:h-44 bg-[#FFD670] rounded-full flex items-center justify-center text-6xl md:text-8xl shadow-lg animate-bounce">
               🐘
             </div>
-            <div className="absolute -top-2 -right-2 bg-white px-3 py-1 rounded-2xl shadow-md border-2 border-[#70D6FF] transform rotate-12">
-              <span className="text-xs font-bold whitespace-nowrap">I am Chintu!</span>
+            <div className="absolute -top-2 -right-2 bg-white px-4 py-2 rounded-2xl shadow-md border-2 md:border-4 border-[#70D6FF] transform rotate-12">
+              <span className="text-sm md:text-xl font-bold whitespace-nowrap text-[#2D3436]">I am Chintu!</span>
             </div>
           </div>
           
           <div className="flex flex-col w-full">
-            <div className="bg-white p-4 rounded-3xl shadow-lg relative">
-              <div className="hidden sm:block absolute left-[-12px] top-1/2 -translate-y-1/2 w-0 h-0 border-t-[10px] border-t-transparent border-r-[15px] border-r-white border-b-[10px] border-b-transparent"></div>
-              <div className="block sm:hidden absolute top-[-12px] left-1/2 -translate-x-1/2 w-0 h-0 border-l-[10px] border-l-transparent border-b-[15px] border-b-white border-r-[10px] border-r-transparent"></div>
-              <p className="text-md sm:text-2xl font-black text-[#2D3436] leading-tight text-center sm:text-left">
-                Which world shall we<br />explore today?<br />
-                <span className="text-[#FF70A6] text-lg">आज हम क्या सीखेंगे?</span>
+            <div className="bg-white p-6 md:p-10 rounded-[2.5rem] shadow-lg relative">
+              <div className="hidden md:block absolute left-[-18px] top-1/2 -translate-y-1/2 w-0 h-0 border-t-[18px] border-t-transparent border-r-[25px] border-r-white border-b-[18px] border-b-transparent"></div>
+              <p className="text-2xl md:text-4xl font-black text-[#2D3436] leading-tight text-center md:text-left">
+                Which world shall we explore today?<br />
+                <span className="text-[#FF70A6] text-xl md:text-3xl mt-2 block">आज हम क्या सीखेंगे?</span>
               </p>
             </div>
           </div>
         </div>
 
         {/* Categories Grid */}
-        <div className="grid grid-cols-2 gap-4 w-full pt-2">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 w-full max-w-6xl">
           {categories.map((cat, idx) => (
             <motion.div
               key={cat.id}
@@ -90,47 +89,49 @@ export const Home = () => {
               onClick={() => handleCategory(cat.id)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95, y: 5 }}
-              className={`group ${cat.color} p-1 pb-3 rounded-[24px] cursor-pointer transition-transform`}
-              style={{ boxShadow: `0 8px 0 0 ${cat.shadow}` }}
+              className={`group ${cat.color} p-1 pb-3 rounded-[32px] md:rounded-[40px] cursor-pointer transition-transform h-full`}
+              style={{ boxShadow: `0 10px 0 0 ${cat.shadow}` }}
             >
-              <div className="bg-white h-full rounded-[20px] p-4 flex flex-col items-center gap-2 text-center pointer-events-none">
-                <div className={`w-14 h-14 ${cat.color}/10 rounded-2xl flex items-center justify-center text-4xl`}>
+              <div className="bg-white h-full rounded-[28px] md:rounded-[35px] p-6 md:p-8 flex flex-col items-center gap-4 text-center pointer-events-none min-h-[180px] md:min-h-[240px] justify-center">
+                <div className={`w-20 h-20 md:w-28 md:h-28 ${cat.color}/10 rounded-3xl flex items-center justify-center text-5xl md:text-7xl group-hover:rotate-6 transition-transform`}>
                   {cat.emoji}
                 </div>
-                <h3 className={`text-base font-black ${cat.text}`}>{cat.title}</h3>
-                <p className="text-[10px] font-bold text-slate-500 uppercase leading-tight">{cat.subtitle}</p>
+                <div>
+                  <h3 className={`text-xl md:text-3xl font-black ${cat.text}`}>{cat.title}</h3>
+                  <p className="text-[10px] md:text-sm font-bold text-slate-500 uppercase leading-tight mt-1 opacity-80">{cat.subtitle}</p>
+                </div>
               </div>
             </motion.div>
           ))}
         </div>
       </main>
 
-      {/* Footer Navigation (as per design) */}
-      <footer className="absolute bottom-0 w-full h-20 bg-white/60 backdrop-blur-xl border-t-4 border-white flex justify-center items-center gap-8 z-20">
-        <button className="flex flex-col items-center gap-1 group">
-          <div className="w-10 h-10 bg-[#FF70A6] rounded-xl flex items-center justify-center text-white text-xl shadow-lg border-2 border-white">
+      {/* Footer Navigation */}
+      <footer className="fixed bottom-0 w-full h-24 md:h-32 bg-white/70 backdrop-blur-xl border-t-4 border-white/50 flex justify-center items-center gap-12 md:gap-24 z-30 px-6">
+        <button className="flex flex-col items-center gap-2 group">
+          <div className="w-12 h-12 md:w-16 md:h-16 bg-[#FF70A6] rounded-2xl flex items-center justify-center text-white text-2xl md:text-4xl shadow-lg border-2 border-white">
             🏠
           </div>
-          <span className="text-[9px] font-black text-[#FF70A6] uppercase tracking-widest">Home</span>
+          <span className="text-[10px] md:text-sm font-black text-[#FF70A6] uppercase tracking-widest">Home</span>
         </button>
         
-        <button className="relative -top-6 transform transition-transform hover:scale-110 active:scale-95" onClick={() => playAudio('I am listening!')}>
-          <div className="w-20 h-20 bg-[#70D6FF] rounded-full border-[4px] border-white shadow-2xl flex items-center justify-center text-3xl text-white">
+        <button className="relative -top-8 md:-top-12 transform transition-transform hover:scale-110 active:scale-95" onClick={() => playAudio('I am listening!')}>
+          <div className="w-24 h-24 md:w-32 md:h-32 bg-[#70D6FF] rounded-full border-[6px] border-white shadow-2xl flex items-center justify-center text-4xl md:text-6xl text-white">
             🎤
           </div>
-          <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 bg-white px-2 py-0.5 rounded-full border-2 border-[#70D6FF] shadow-md">
-             <span className="text-[8px] font-black whitespace-nowrap text-[#2D3436]">TALK</span>
+          <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-white px-3 py-1 rounded-full border-2 border-[#70D6FF] shadow-md">
+             <span className="text-[10px] md:text-sm font-black whitespace-nowrap text-[#2D3436]">TALK</span>
           </div>
         </button>
         
         <button 
           onClick={() => setScreen('parent_gateway')}
-          className="flex flex-col items-center gap-1 hover:scale-105 active:scale-95 transition-transform"
+          className="flex flex-col items-center gap-2 hover:scale-105 active:scale-95 transition-transform"
         >
-          <div className="w-10 h-10 bg-[#A088FF] rounded-xl flex items-center justify-center text-white text-xl shadow-lg border-2 border-white">
+          <div className="w-12 h-12 md:w-16 md:h-16 bg-[#A088FF] rounded-2xl flex items-center justify-center text-white text-2xl md:text-4xl shadow-lg border-2 border-white">
             🔒
           </div>
-          <span className="text-[9px] font-black text-[#A088FF] uppercase tracking-widest">Parents</span>
+          <span className="text-[10px] md:text-sm font-black text-[#A088FF] uppercase tracking-widest">Parents</span>
         </button>
       </footer>
     </div>

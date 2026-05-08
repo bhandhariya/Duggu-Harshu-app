@@ -55,67 +55,67 @@ export const MathGame = () => {
   };
 
   return (
-    <div className="flex flex-col h-full bg-slate-50 relative">
-      <div className="flex items-center p-4">
+    <div className="flex flex-col h-full bg-slate-50 relative overflow-hidden">
+      <div className="flex items-center p-6 md:p-10">
          <button 
           onClick={() => setScreen('home')}
-          className="p-3 bg-white rounded-full shadow-sm active:scale-95 transition-transform"
+          className="p-4 md:p-6 bg-white rounded-3xl shadow-lg active:scale-95 transition-transform border-2 md:border-4 border-slate-100"
         >
-          <ArrowLeft className="w-6 h-6 text-slate-700" />
+          <ArrowLeft className="w-8 h-8 md:w-12 md:h-12 text-slate-700" />
         </button>
-        <h2 className="text-xl font-bold ml-4 text-slate-700">
+        <h2 className="text-2xl md:text-5xl font-black ml-6 md:ml-12 text-slate-700 tracking-tight">
           {current.type === 'count' ? 'Count Them!' : 'Add Them Up!'}
         </h2>
       </div>
 
-      <div className="flex-1 flex flex-col items-center p-6 mt-4">
-        <div className="bg-sky-100 p-8 rounded-[3rem] shadow-inner mb-8 min-h-[220px] w-full flex flex-col justify-center items-center gap-6 border-4 border-sky-200">
+      <div className="flex-1 flex flex-col items-center p-6 md:p-12 mt-2">
+        <div className="bg-sky-100 p-8 md:p-16 rounded-[3rem] md:rounded-[4rem] shadow-inner mb-8 md:mb-16 min-h-[250px] md:min-h-[400px] w-full flex flex-col justify-center items-center gap-8 md:gap-14 border-4 md:border-8 border-sky-200 relative">
            {current.type === 'count' ? (
-             <div className="flex flex-wrap justify-center gap-4">
+             <div className="flex flex-wrap justify-center gap-6 md:gap-12">
                {Array.from({ length: current.count! }).map((_, i) => (
                  <motion.span 
                    key={i}
                    initial={{ scale: 0, opacity: 0 }}
                    animate={{ scale: 1, opacity: 1 }}
                    transition={{ delay: i * 0.1, type: 'spring' }}
-                   className="text-6xl drop-shadow-md"
+                   className="text-6xl md:text-[120px] drop-shadow-xl"
                  >
                    {current.object}
                  </motion.span>
                ))}
              </div>
            ) : (
-             <div className="flex items-center gap-4 flex-wrap justify-center">
-               <div className="flex gap-2">
+             <div className="flex items-center gap-6 md:gap-12 flex-wrap justify-center">
+               <div className="flex gap-4 md:gap-6">
                  {Array.from({ length: current.num1! }).map((_, i) => (
-                   <span key={i} className="text-4xl">{current.object}</span>
+                   <span key={i} className="text-5xl md:text-[90px] drop-shadow-md">{current.object}</span>
                  ))}
                </div>
-               <span className="text-4xl font-black text-sky-500">+</span>
-               <div className="flex gap-2">
+               <span className="text-5xl md:text-[100px] font-black text-sky-500 drop-shadow-sm">+</span>
+               <div className="flex gap-4 md:gap-6">
                  {Array.from({ length: current.num2! }).map((_, i) => (
-                   <span key={i} className="text-4xl">{current.object}</span>
+                   <span key={i} className="text-5xl md:text-[90px] drop-shadow-md">{current.object}</span>
                  ))}
                </div>
              </div>
            )}
            
            {current.type === 'add' && (
-             <div className="text-4xl font-black text-slate-600 bg-white/50 px-6 py-2 rounded-2xl">
+             <div className="text-4xl md:text-[80px] font-black text-slate-600 bg-white/60 px-8 py-4 md:px-16 md:py-8 rounded-[2rem] md:rounded-[3rem] shadow-xl backdrop-blur-md border-2 md:border-4 border-white/50">
                {current.num1} + {current.num2} = ?
              </div>
            )}
         </div>
 
-        <div className="grid grid-cols-3 gap-6 w-full max-w-sm">
+        <div className="grid grid-cols-3 gap-6 md:gap-12 w-full max-w-5xl">
           {current.options.map((opt, idx) => (
              <motion.button
                key={opt}
-               whileHover={{ scale: 1.05 }}
+               whileHover={{ scale: 1.05, y: -5 }}
                animate={shookIdx === idx ? { x: [-10, 10, -10, 10, 0] } : {}}
                transition={{ duration: 0.4 }}
                onClick={() => handleAnswer(opt, idx)}
-               className="bg-white text-5xl font-black text-app-pink p-8 rounded-3xl shadow-[0_8px_0_0_#cbd5e1] border-4 border-slate-100 active:translate-y-2 active:shadow-none transition-all"
+               className="bg-white text-5xl md:text-[100px] font-black text-app-pink p-8 md:p-14 rounded-[2.5rem] md:rounded-[4rem] shadow-[0_15px_0_0_#cbd5e1] border-4 md:border-8 border-slate-50 active:translate-y-2 active:shadow-none transition-all flex items-center justify-center"
              >
                {opt}
              </motion.button>
