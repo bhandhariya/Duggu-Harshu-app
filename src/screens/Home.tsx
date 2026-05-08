@@ -5,22 +5,28 @@ import { playAudio } from '@/utils/audio';
 export const Home = () => {
   const { childName, avatarId, coins, stars, setScreen, grade } = useAppStore();
 
-  const categories = [
-    { id: 'english', title: 'English', subtitle: grade === 'UKG' ? 'Reading & Writing' : 'A to Z World', color: 'bg-app-pink', shadow: '#D64D81', emoji: '🔠', text: 'text-[#FF70A6]'},
-    { id: 'hindi', title: 'हिंदी जगत', subtitle: 'अ से ज्ञ तक', color: 'bg-app-blue', shadow: '#49A6C9', emoji: '🕉️', text: 'text-[#70D6FF]'},
-    { id: 'math', title: 'Maths', subtitle: grade === 'UKG' ? 'Addition Fun' : '123 Numbers', color: 'bg-app-yellow', shadow: '#C9A449', emoji: '🔢', text: 'text-[#E6AF2E]'},
-    { id: 'games', title: 'Creative', subtitle: 'Draw & Play', color: 'bg-app-green', shadow: '#75C9A4', emoji: '🎨', text: 'text-[#2EC4B6]'},
+  const allCategories = [
+    { id: 'english', title: 'English', subtitle: grade === 'UKG' ? 'Reading' : 'A to Z', color: 'bg-app-pink', shadow: '#D64D81', emoji: '🔠', text: 'text-[#FF70A6]'},
+    { id: 'hindi', title: 'हिंदी', subtitle: 'अ से अः', color: 'bg-app-blue', shadow: '#49A6C9', emoji: '🕉️', text: 'text-[#70D6FF]'},
+    { id: 'math', title: 'Maths', subtitle: grade === 'UKG' ? 'Addition' : '1 to 10', color: 'bg-app-yellow', shadow: '#C9A449', emoji: '🔢', text: 'text-[#E6AF2E]'},
+    { id: 'drawing', title: 'Drawing', subtitle: 'Colors & Art', color: 'bg-app-green', shadow: '#75C9A4', emoji: '🎨', text: 'text-[#2EC4B6]'},
+    { id: 'animals', title: 'Animals', subtitle: 'Zoo World', color: 'bg-purple-400', shadow: '#8B5CF6', emoji: '🦁', text: 'text-purple-600'},
+    { id: 'fruits', title: 'Fruits', subtitle: 'Yummy!', color: 'bg-orange-400', shadow: '#F97316', emoji: '🍎', text: 'text-orange-600'},
+    { id: 'colors', title: 'Colors', subtitle: 'Rainbow', color: 'bg-cyan-400', shadow: '#06B6D4', emoji: '🌈', text: 'text-cyan-600'},
+    { id: 'vegetables', title: 'Vegetables', subtitle: 'Healthy', color: 'bg-lime-400', shadow: '#84CC16', emoji: '🥦', text: 'text-lime-600'},
+    { id: 'shapes', title: 'Shapes', subtitle: 'Geometry', color: 'bg-rose-400', shadow: '#F43F5E', emoji: '📐', text: 'text-rose-600'},
+    { id: 'rhymes', title: 'Rhymes', subtitle: 'Sing Along', color: 'bg-indigo-400', shadow: '#6366F1', emoji: '🎵', text: 'text-indigo-600'},
   ];
 
   const handleCategory = (id: string) => {
     if (id === 'english') {
-      playAudio(`Let's learn English for ${grade}!`);
-      setScreen('english');
+      playAudio(`Let's learn English!`);
+      setScreen('english_menu');
     } else if (id === 'math') {
-      playAudio(`Let's do some ${grade === 'UKG' ? 'addition' : 'counting'}!`);
+      playAudio(`Let's play with numbers!`);
       setScreen('math');
     } else {
-      playAudio('Coming soon!');
+      playAudio(`${id} is coming soon!`);
     }
   };
 
@@ -79,26 +85,26 @@ export const Home = () => {
         </div>
 
         {/* Categories Grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8 w-full max-w-6xl">
-          {categories.map((cat, idx) => (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6 md:gap-8 w-full max-w-[1400px]">
+          {allCategories.map((cat, idx) => (
             <motion.div
               key={cat.id}
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ delay: idx * 0.1, type: "spring", bounce: 0.5 }}
+              transition={{ delay: idx * 0.05, type: "spring", bounce: 0.5 }}
               onClick={() => handleCategory(cat.id)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95, y: 5 }}
-              className={`group ${cat.color} p-1 pb-3 rounded-[32px] md:rounded-[40px] cursor-pointer transition-transform h-full`}
+              className={`group ${cat.color} p-1 pb-3 rounded-[32px] cursor-pointer transition-transform h-full`}
               style={{ boxShadow: `0 10px 0 0 ${cat.shadow}` }}
             >
-              <div className="bg-white h-full rounded-[28px] md:rounded-[35px] p-6 md:p-8 flex flex-col items-center gap-4 text-center pointer-events-none min-h-[180px] md:min-h-[240px] justify-center">
-                <div className={`w-20 h-20 md:w-28 md:h-28 ${cat.color}/10 rounded-3xl flex items-center justify-center text-5xl md:text-7xl group-hover:rotate-6 transition-transform`}>
+              <div className="bg-white h-full rounded-[28px] p-6 flex flex-col items-center gap-3 text-center pointer-events-none min-h-[160px] md:min-h-[220px] justify-center">
+                <div className={`w-16 h-16 md:w-24 md:h-24 ${cat.color}/10 rounded-[2rem] flex items-center justify-center text-4xl md:text-6xl group-hover:rotate-6 transition-transform`}>
                   {cat.emoji}
                 </div>
                 <div>
-                  <h3 className={`text-xl md:text-3xl font-black ${cat.text}`}>{cat.title}</h3>
-                  <p className="text-[10px] md:text-sm font-bold text-slate-500 uppercase leading-tight mt-1 opacity-80">{cat.subtitle}</p>
+                  <h3 className={`text-lg md:text-2xl font-black ${cat.text}`}>{cat.title}</h3>
+                  <p className="text-[9px] md:text-xs font-bold text-slate-500 uppercase leading-tight mt-1 opacity-80">{cat.subtitle}</p>
                 </div>
               </div>
             </motion.div>

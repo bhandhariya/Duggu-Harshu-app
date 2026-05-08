@@ -13,6 +13,8 @@ import { ParentGateway } from './screens/ParentGateway';
 import { ParentDashboard } from './screens/ParentDashboard';
 import { AnimatePresence, motion } from 'motion/react';
 
+import { EnglishMenu } from './screens/EnglishMenu';
+
 export default function App() {
   const currentScreen = useAppStore(state => state.currentScreen);
 
@@ -21,6 +23,7 @@ export default function App() {
       case 'splash': return <Splash key="splash" />;
       case 'profile': return <ProfileSelect key="profile" />;
       case 'home': return <Home key="home" />;
+      case 'english_menu': return <EnglishMenu key="english_menu" />;
       case 'english': return <AlphabetLearning key="english" />;
       case 'math': return <MathGame key="math" />;
       case 'parent_gateway': return <ParentGateway key="parent_gateway" />;
