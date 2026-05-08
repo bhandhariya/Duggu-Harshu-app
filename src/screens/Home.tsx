@@ -3,21 +3,21 @@ import { useAppStore } from '@/store';
 import { playAudio } from '@/utils/audio';
 
 export const Home = () => {
-  const { childName, avatarId, coins, stars, setScreen } = useAppStore();
+  const { childName, avatarId, coins, stars, setScreen, grade } = useAppStore();
 
   const categories = [
-    { id: 'english', title: 'English', subtitle: 'A to Z World', color: 'bg-app-pink', shadow: '#D64D81', emoji: '🔠', text: 'text-[#FF70A6]'},
+    { id: 'english', title: 'English', subtitle: grade === 'UKG' ? 'Reading & Writing' : 'A to Z World', color: 'bg-app-pink', shadow: '#D64D81', emoji: '🔠', text: 'text-[#FF70A6]'},
     { id: 'hindi', title: 'हिंदी जगत', subtitle: 'अ से ज्ञ तक', color: 'bg-app-blue', shadow: '#49A6C9', emoji: '🕉️', text: 'text-[#70D6FF]'},
-    { id: 'math', title: 'Maths', subtitle: '123 Numbers', color: 'bg-app-yellow', shadow: '#C9A449', emoji: '🔢', text: 'text-[#E6AF2E]'},
+    { id: 'math', title: 'Maths', subtitle: grade === 'UKG' ? 'Addition Fun' : '123 Numbers', color: 'bg-app-yellow', shadow: '#C9A449', emoji: '🔢', text: 'text-[#E6AF2E]'},
     { id: 'games', title: 'Creative', subtitle: 'Draw & Play', color: 'bg-app-green', shadow: '#75C9A4', emoji: '🎨', text: 'text-[#2EC4B6]'},
   ];
 
   const handleCategory = (id: string) => {
     if (id === 'english') {
-      playAudio('Let\'s learn English!');
+      playAudio(`Let's learn English for ${grade}!`);
       setScreen('english');
     } else if (id === 'math') {
-      playAudio('Let\'s play with numbers!');
+      playAudio(`Let's do some ${grade === 'UKG' ? 'addition' : 'counting'}!`);
       setScreen('math');
     } else {
       playAudio('Coming soon!');
@@ -36,11 +36,11 @@ export const Home = () => {
         <div className="flex items-center gap-2 bg-white/90 p-2 pr-4 rounded-full shadow-lg border-[3px] border-[#FF70A6]">
           <div className="w-12 h-12 bg-[#FFD670] rounded-full border-[3px] border-white overflow-hidden shadow-inner flex items-center justify-center">
             <span className="text-2xl mt-1">
-              {avatarId === 1 ? '🌼' : avatarId === 2 ? '🦊' : avatarId === 3 ? '🐶' : '🦁'}
+              {avatarId === 1 ? '🦁' : '🦊'}
             </span>
           </div>
           <div className="flex flex-col">
-            <span className="text-[9px] font-bold uppercase tracking-wider text-[#FF70A6] leading-none">Ready to Learn?</span>
+            <span className="text-[9px] font-bold uppercase tracking-wider text-[#FF70A6] leading-none">{grade} Explorer</span>
             <span className="text-lg font-black text-[#4A4E69] leading-none mt-1" style={{ whiteSpace: 'nowrap' }}>नमस्ते, {childName}!</span>
           </div>
         </div>

@@ -5,7 +5,7 @@ import { ArrowLeft, ChevronLeft, ChevronRight, Volume2 } from 'lucide-react';
 import { playAudio } from '@/utils/audio';
 import confetti from 'canvas-confetti';
 
-const ALPHABETS = [
+const LKG_ALPHABETS = [
   { letter: 'A', word: 'Apple', emoji: '🍎', color: 'bg-red-400' },
   { letter: 'B', word: 'Ball', emoji: '⚽', color: 'bg-app-blue' },
   { letter: 'C', word: 'Cat', emoji: '🐱', color: 'bg-app-yellow' },
@@ -13,10 +13,19 @@ const ALPHABETS = [
   { letter: 'E', word: 'Elephant', emoji: '🐘', color: 'bg-slate-400' },
 ];
 
+const UKG_ALPHABETS = [
+  { letter: 'Aa', word: 'Ant', emoji: '🐜', color: 'bg-red-500' },
+  { letter: 'Bb', word: 'Bear', emoji: '🐻', color: 'bg-app-blue' },
+  { letter: 'Cc', word: 'Cake', emoji: '🍰', color: 'bg-app-yellow' },
+  { letter: 'Dd', word: 'Duck', emoji: '🦆', color: 'bg-app-purple' },
+  { letter: 'Ee', word: 'Egg', emoji: '🥚', color: 'bg-slate-500' },
+];
+
 export const AlphabetLearning = () => {
-  const { setScreen, addCoins } = useAppStore();
+  const { setScreen, addCoins, grade } = useAppStore();
   const [currentIndex, setCurrentIndex] = useState(0);
 
+  const ALPHABETS = grade === 'UKG' ? UKG_ALPHABETS : LKG_ALPHABETS;
   const current = ALPHABETS[currentIndex];
 
   const handleNext = () => {
@@ -29,8 +38,8 @@ export const AlphabetLearning = () => {
         spread: 70,
         origin: { y: 0.6 }
       });
-      playAudio('Amazing job! You finished.');
-      addCoins(5);
+      playAudio('Amazing job! You finished your lesson.');
+      addCoins(10);
       setTimeout(() => setScreen('home'), 2000);
     }
   };
