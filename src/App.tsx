@@ -14,6 +14,8 @@ import { ParentDashboard } from './screens/ParentDashboard';
 import { AnimatePresence, motion } from 'motion/react';
 
 import { EnglishMenu } from './screens/EnglishMenu';
+import { HindiMenu } from './screens/HindiMenu';
+import { HindiLearning } from './screens/HindiLearning';
 
 export default function App() {
   const currentScreen = useAppStore(state => state.currentScreen);
@@ -25,6 +27,8 @@ export default function App() {
       case 'home': return <Home key="home" />;
       case 'english_menu': return <EnglishMenu key="english_menu" />;
       case 'english': return <AlphabetLearning key="english" />;
+      case 'hindi_menu': return <HindiMenu key="hindi_menu" />;
+      case 'hindi': return <HindiLearning key="hindi" />;
       case 'math': return <MathGame key="math" />;
       case 'parent_gateway': return <ParentGateway key="parent_gateway" />;
       case 'parent_dashboard': return <ParentDashboard key="parent_dashboard" />;

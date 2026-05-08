@@ -22,6 +22,9 @@ export const Home = () => {
     if (id === 'english') {
       playAudio(`Let's learn English!`);
       setScreen('english_menu');
+    } else if (id === 'hindi') {
+      playAudio(`चलो हिंदी सीखते हैं!`);
+      setScreen('hindi_menu');
     } else if (id === 'math') {
       playAudio(`Let's play with numbers!`);
       setScreen('math');
