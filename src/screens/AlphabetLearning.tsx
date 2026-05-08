@@ -66,6 +66,7 @@ const UKG_ALPHABETS = [
 export const AlphabetLearning = () => {
   const { setScreen, addCoins, grade, englishMode } = useAppStore();
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [shookIdx, setShookIdx] = useState<number | null>(null);
 
   const ALPHABETS = grade === 'UKG' ? UKG_ALPHABETS : LKG_ALPHABETS;
   const current = ALPHABETS[currentIndex];
@@ -74,12 +75,7 @@ export const AlphabetLearning = () => {
     if (currentIndex < ALPHABETS.length - 1) {
       setCurrentIndex(prev => prev + 1);
     } else {
-      // Reward at end
-      confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 }
-      });
+      confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });
       playAudio('Amazing job! You finished your lesson.');
       addCoins(10);
       setTimeout(() => setScreen('english_menu'), 2000);
@@ -94,27 +90,137 @@ export const AlphabetLearning = () => {
 
   const playContent = () => {
     switch (englishMode) {
-      case 'simple':
-        playAudio(current.letter);
-        break;
-      case 'words':
-        playAudio(`${current.letter} for ${current.word}`);
-        break;
-      case 'spelling':
-        playAudio(`${current.word}. ${current.word.split('').join(' ')}`);
-        break;
-      case 'phonics':
-        playAudio(`Letter ${current.letter} makes the sound...`);
-        break;
-      default:
-        playAudio(`${current.letter} for ${current.word}`);
+      case 'simple': playAudio(current.letter); break;
+      case 'words': playAudio(`${current.letter} for ${current.word}`); break;
+      case 'spelling': playAudio(`${current.word}. ${current.word.split('').join(' ')}`); break;
+      case 'phonics': playAudio(`Letter ${current.letter} says ${current.letter.toLowerCase()}... ${current.letter.toLowerCase()}... ${current.word}`); break;
+      case 'quiz': playAudio(`Where is the letter ${current.letter[0]}?`); break;
+      case 'missing': playAudio(`What comes next?`); break;
+      case 'matching': playAudio(`Match big ${current.letter[0]} with small ${current.letter[0].toLowerCase()}`); break;
+      case 'sounds': playAudio(`Which one starts with ${current.letter[0]}?`); break;
+      case 'song': playAudio(`A B C D E F G...`); break;
+      default: playAudio(current.letter);
     }
   };
 
-  // Play content on mount or when index changes
   React.useEffect(() => {
     playContent();
+    if (englishMode === 'song') {
+      const timer = setInterval(() => {
+        setCurrentIndex(prev => (prev < ALPHABETS.length - 1 ? prev + 1 : prev));
+      }, 3000);
+      return () => clearInterval(timer);
+    }
   }, [currentIndex, englishMode]);
+
+  const handleQuizAnswer = (selected: string, idx: number) => {
+    const isCorrect = 
+      selected.toLowerCase() === current.letter.toLowerCase() || 
+      selected.toLowerCase() === current.word.toLowerCase() ||
+      selected.toLowerCase() === current.letter[0].toLowerCase();
+
+    if (isCorrect) {
+      confetti({ particleCount: 30, spread: 40 });
+      setTimeout(handleNext, 1500);
+    } else {
+      setShookIdx(idx);
+      setTimeout(() => setShookIdx(null), 500);
+    }
+  };
+
+  const renderGame = () => {
+    // Generate 3 options: the correct one + 2 random ones
+    const correctOption = ALPHABETS[currentIndex];
+    const otherOptions = ALPHABETS
+      .filter((_, i) => i !== currentIndex)
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 2);
+    const options = [correctOption, ...otherOptions].sort(() => Math.random() - 0.5);
+
+    switch (englishMode) {
+      case 'quiz':
+        return (
+          <div className="grid grid-cols-3 gap-6 w-full max-w-4xl px-4">
+            {options.map((opt, i) => (
+              <motion.button
+                key={i}
+                animate={shookIdx === i ? { x: [-10, 10, -10, 10, 0] } : {}}
+                onClick={() => handleQuizAnswer(opt.letter, i)}
+                className="bg-white p-8 md:p-14 rounded-[3rem] shadow-xl text-5xl md:text-9xl font-black text-slate-700 border-8 border-slate-100 active:scale-95 transition-transform"
+              >
+                {opt.letter[0]}
+              </motion.button>
+            ))}
+          </div>
+        );
+      case 'missing':
+        const prev = ALPHABETS[currentIndex > 0 ? currentIndex - 1 : 0];
+        return (
+          <div className="flex flex-col items-center gap-10 w-full px-4">
+            <div className="flex gap-6 text-6xl md:text-[120px] font-black text-slate-300 bg-white/50 p-10 rounded-[4rem] shadow-inner">
+               <span>{prev.letter[0]}</span>
+               <span className="text-app-blue underline decoration-dotted animate-pulse">?</span>
+            </div>
+            <div className="grid grid-cols-3 gap-6 w-full max-w-4xl">
+               {options.map((opt, i) => (
+                 <button key={i} onClick={() => handleQuizAnswer(opt.letter, i)} className="bg-white p-6 md:p-12 rounded-[2rem] text-4xl md:text-7xl font-black shadow-lg border-4 border-slate-50 active:scale-95 transition-transform">{opt.letter[0]}</button>
+               ))}
+            </div>
+          </div>
+        );
+      case 'matching':
+        return (
+          <div className="flex flex-col items-center gap-10 w-full px-4">
+            <div className="text-8xl md:text-[150px] font-black text-app-pink bg-white p-12 rounded-full shadow-2xl border-8 border-app-pink/20">{current.letter[0].toUpperCase()}</div>
+            <div className="grid grid-cols-3 gap-6 w-full max-w-4xl">
+               {options.map((opt, i) => (
+                 <button key={i} onClick={() => handleQuizAnswer(opt.letter[0].toLowerCase(), i)} className="bg-white p-6 md:p-12 rounded-[2rem] text-5xl md:text-8xl font-black shadow-lg text-app-blue border-4 border-slate-50 active:scale-95 transition-transform">{opt.letter[0].toLowerCase()}</button>
+               ))}
+            </div>
+          </div>
+        );
+      case 'sounds':
+        return (
+          <div className="flex flex-col items-center gap-10 w-full px-4">
+            <div className="text-8xl md:text-[150px] font-black text-app-yellow bg-white p-10 rounded-full shadow-xl border-8 border-app-yellow/20">{current.letter[0]}</div>
+            <div className="grid grid-cols-3 gap-6 w-full max-w-4xl">
+               {options.map((opt, i) => (
+                 <button key={i} onClick={() => handleQuizAnswer(opt.word, i)} className="bg-white p-6 md:p-14 rounded-[3rem] text-6xl md:text-[120px] shadow-xl border-4 border-slate-50 active:scale-95 transition-transform">{opt.emoji}</button>
+               ))}
+            </div>
+          </div>
+        );
+      case 'tracing':
+        return (
+          <div className="relative group">
+             <h1 className="text-[150px] md:text-[300px] font-black text-slate-100 border-[10px] md:border-[20px] border-dashed border-slate-200 p-12 md:p-20 rounded-[4rem] md:rounded-[6rem] bg-white shadow-inner">
+               {current.letter[0]}
+             </h1>
+             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                <span className="text-xl md:text-4xl font-black text-app-blue/40 uppercase tracking-widest animate-pulse">Trace Me!</span>
+             </div>
+          </div>
+        );
+      default:
+        return (
+          <div 
+            onClick={playContent}
+            className={`${current.color} w-full max-w-3xl md:min-h-[350px] rounded-[4rem] p-10 md:p-16 flex flex-col items-center justify-center shadow-[0_20px_0_0_rgba(0,0,0,0.1)] border-[10px] md:border-[15px] border-white cursor-pointer hover:rotate-1 transition-transform`}
+          >
+            <h1 className="text-[120px] md:text-[220px] leading-none font-black text-white drop-shadow-xl">{current.letter}</h1>
+            {englishMode !== 'simple' && (
+              <div className="flex items-center gap-6 md:gap-10 mt-8 md:mt-12 bg-white/20 px-8 py-4 md:px-12 md:py-6 rounded-full backdrop-blur-md shadow-lg border-2 border-white/30">
+                <span className="text-5xl md:text-8xl">{current.emoji}</span>
+                <span className="text-4xl md:text-7xl font-black text-white capitalize tracking-wide">
+                  {englishMode === 'spelling' ? current.word.split('').join('-') : current.word}
+                </span>
+                <Volume2 className="w-10 h-10 md:w-20 md:h-20 text-white ml-2 opacity-90 animate-pulse" />
+              </div>
+            )}
+          </div>
+        );
+    }
+  };
 
   return (
     <div className="flex flex-col h-full bg-slate-50 relative overflow-hidden">
@@ -125,7 +231,7 @@ export const AlphabetLearning = () => {
         >
           <ArrowLeft className="w-6 h-6 md:w-8 md:h-8 text-slate-700" />
         </button>
-        <div className="w-full bg-slate-200 h-3 md:h-6 rounded-full mx-6 md:mx-12 overflow-hidden shadow-inner border-2 border-white">
+        <div className="w-full bg-slate-200 h-3 md:h-6 rounded-full mx-6 md:mx-12 overflow-hidden shadow-inner border-2 md:border-4 border-white">
            <div 
              className="bg-app-green h-full rounded-full transition-all duration-300 shadow-[0_0_10px_rgba(34,197,94,0.5)]"
              style={{ width: `${((currentIndex + 1) / ALPHABETS.length) * 100}%` }}
@@ -136,27 +242,13 @@ export const AlphabetLearning = () => {
       <div className="flex-1 flex flex-col items-center justify-center p-4 md:p-8 pb-24 md:pb-32 relative">
          <AnimatePresence mode="popLayout">
            <motion.div
-             key={current.letter}
-             initial={{ scale: 0.8, opacity: 0, rotate: -5 }}
-             animate={{ scale: 1, opacity: 1, rotate: 0 }}
-             exit={{ scale: 0.8, opacity: 0, rotate: 5 }}
-             transition={{ type: 'spring', bounce: 0.5 }}
-             onClick={playContent}
-             className={`${current.color} w-full max-w-3xl md:min-h-[350px] rounded-[3rem] p-8 md:p-12 flex flex-col items-center justify-center shadow-[0_12px_0_0_rgba(0,0,0,0.1)] border-[8px] md:border-[12px] border-white cursor-pointer hover:rotate-1 transition-transform`}
+             key={`${currentIndex}-${englishMode}`}
+             initial={{ scale: 0.8, opacity: 0 }}
+             animate={{ scale: 1, opacity: 1 }}
+             exit={{ scale: 0.8, opacity: 0 }}
+             className="w-full flex justify-center"
            >
-              <h1 className="text-[100px] md:text-[180px] leading-none font-black text-white drop-shadow-lg">
-                {current.letter}
-              </h1>
-              
-              {englishMode !== 'simple' && (
-                <div className="flex items-center gap-4 md:gap-8 mt-6 md:mt-10 bg-white/20 px-6 py-3 md:px-10 md:py-4 rounded-full backdrop-blur-md shadow-lg border-2 border-white/30">
-                  <span className="text-4xl md:text-6xl">{current.emoji}</span>
-                  <span className="text-3xl md:text-5xl font-black text-white capitalize tracking-wide">
-                    {englishMode === 'spelling' ? current.word.split('').join('-') : current.word}
-                  </span>
-                  <Volume2 className="w-8 h-8 md:w-16 md:h-16 text-white ml-2 opacity-90 animate-pulse" />
-                </div>
-              )}
+              {renderGame()}
            </motion.div>
          </AnimatePresence>
       </div>
@@ -164,19 +256,20 @@ export const AlphabetLearning = () => {
       <div className="fixed bottom-6 md:bottom-10 left-0 right-0 px-6 md:px-16 flex justify-between items-center w-full max-w-6xl mx-auto z-20">
         <button 
           onClick={handlePrev}
-          disabled={currentIndex === 0}
-          className={`p-4 md:p-6 rounded-[1.5rem] md:rounded-[2rem] ${currentIndex === 0 ? 'bg-slate-200 opacity-50' : 'bg-white shadow-[0_8px_0_0_#cbd5e1] border-2 md:border-4 border-slate-100'} active:translate-y-1 active:shadow-none transition-all hover:scale-105`}
+          disabled={currentIndex === 0 || englishMode === 'song'}
+          className={`p-4 md:p-6 rounded-[1.5rem] md:rounded-[2rem] ${currentIndex === 0 || englishMode === 'song' ? 'bg-slate-200 opacity-50' : 'bg-white shadow-[0_8px_0_0_#cbd5e1] border-2 md:border-4 border-slate-100'} active:translate-y-1 active:shadow-none transition-all hover:scale-105`}
         >
           <ChevronLeft className="w-8 h-8 md:w-12 md:h-12 text-slate-700" />
         </button>
         
         <div className="hidden md:block text-slate-400 font-black text-xl lg:text-3xl uppercase tracking-tighter opacity-40">
-          Letter {currentIndex + 1} / {ALPHABETS.length}
+          {englishMode === 'song' ? 'Auto Play Mode 🎵' : `Letter ${currentIndex + 1} / ${ALPHABETS.length}`}
         </div>
 
         <button 
           onClick={handleNext}
-          className="p-4 md:p-6 rounded-[1.5rem] md:rounded-[2rem] bg-app-blue shadow-[0_8px_0_0_#2E9DE0] border-2 md:border-4 border-white/20 active:translate-y-1 active:shadow-none transition-all flex items-center gap-3 text-white font-black text-2xl md:text-4xl px-10 md:px-16 hover:scale-105"
+          disabled={englishMode === 'song'}
+          className={`p-4 md:p-6 rounded-[1.5rem] md:rounded-[2rem] ${englishMode === 'song' ? 'bg-slate-200 opacity-50' : 'bg-app-blue shadow-[0_8px_0_0_#2E9DE0] border-2 md:border-4 border-white/20'} active:translate-y-1 active:shadow-none transition-all flex items-center gap-3 text-white font-black text-2xl md:text-4xl px-10 md:px-16 hover:scale-105`}
         >
           {currentIndex === ALPHABETS.length - 1 ? 'FINISH!' : <ChevronRight className="w-8 h-8 md:w-12 md:h-12" />}
         </button>
