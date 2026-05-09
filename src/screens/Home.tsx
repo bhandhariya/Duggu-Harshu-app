@@ -26,8 +26,8 @@ export const Home = () => {
       playAudio(`चलो हिंदी सीखते हैं!`);
       setScreen('hindi_menu');
     } else if (id === 'math') {
-      playAudio(`Let's play with numbers!`);
-      setScreen('math');
+      playAudio(`चलो गणित के साथ खेलते हैं!`);
+      setScreen('math_menu');
     } else {
       playAudio(`${id} is coming soon!`);
     }
